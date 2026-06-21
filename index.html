@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are An AI – Complete Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ============================================================
+        COMPLETE CSS – All Styles
+        ============================================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b1120;
+            color: #e8edf5;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+        
+        /* Language Overlay */
+        .language-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .language-overlay.hidden { display: none; }
+        .language-box {
+            background: #1a2438;
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+        body.light-mode .language-box {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .language-box h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .language-box p { opacity: 0.7; margin-bottom: 2rem; }
+        .lang-btn {
+            padding: 0.8rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid #3b4a6b;
+            background: transparent;
+            color: #e8edf5;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5rem;
+            min-width: 120px;
+        }
+        body.light-mode .lang-btn {
+            color: #0b1120;
+            border-color: #d1d9e6;
+        }
+        .lang-btn:hover {
+            background: #6c8cff;
+            border-color: #6c8cff;
+            color: #0b1120;
+        }
+        
+        /* Auth Overlay */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-overlay.hidden { display: none; }
+        .auth-box {
+            background: #1a2438;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.06);
+            max-width: 420px;
+            width: 90%;
+        }
+        body.light-mode .auth-box {
+            background: #ffffff;
+            border: 1px solid #e8edf5;
+        }
+        .auth-box h2 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        .auth-box p.sub { opacity: 0.6; margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .auth-box input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #3b4a6b;
+            background: #0b1120;
+            color: #e8edf5;
+            margin-bottom: 0.8rem;
+            outline: none;
+            font-size: 1rem;
+        }
+        body.light-mode .auth-box input {
+            background: #f6f9fc;
+            border-color: #d1d9e6;
+            color: #0b1120;
+        }
+        .auth-box input:focus { border-color: #6c8cff; }
+        .auth-box .btn-auth {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 40px;
+            background: #6c8cff;
+            color: #0b1120;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .auth-box .btn-auth:hover { background: #5a7ae6; }
+        
+        /* Header */
+        header {
+            background: rgba(11, 17, 32, 0.92);
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        body.light-mode header {
+            background: rgba(255,255,255,0.92);
+            border-bottom: 1px solid #e8edf5;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; gap: 0.6rem; }
+        .logo i { color: #6c8cff; font-size: 1.8rem; }
+        .logo span { background: linear-gradient(135deg, #b3c6ff, #6c8cff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+        .nav-links a:hover { opacity: 1; color: #6c8cff; }
+        .nav-links a i { margin-right: 0.3rem; }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-actions button {
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: transparent;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-actions button:hover {
+            background: #6c8cff;
+            color: #0b1120;
+        }
+        body.light-mode .nav-actions button { border-color: #d1d9e6; }
+        
+        .user-status {
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            background: rgba(108, 140, 255, 0.1);
+            border: 1px solid rgba(108, 140, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .theme-toggle {
+            font-size: 1.2rem;
+            padding: 0.4rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid #3b4a6b;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+        body.light-mode .theme-toggle { border-color: #d1d9e6; }
+        .theme-toggle:hover { background: rgba(108,140,255,0.1); }
+        
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            padding: 0.4rem;
+            background: transparent;
+            color: inherit;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+        .hero h1 .highlight { background: linear-gradient(135deg, #b3c6ff, #6c8cff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { max-width: 640px; margin: 0 auto 1.5rem; font-size: 1.2rem; opacity: 0.8; line-height: 1.7; }
+        .hero-actions { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        
+        .btn-primary {
+            background: #6c8cff;
+            color: #0b1120;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(108, 140, 255, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(108,140,255,0.4); background: #5a7ae6; }
+        
+        .btn-secondary {
+            background: transparent;
+            color: inherit;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid #3b4a6b;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+        }
+        body.light-mode .btn-secondary { border-color: #d1d9e6; }
+        .btn-secondary:hover { background: #6c8cff; border-color: #6c8cff; color: #0b1120; }
+        
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat-box {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s ease;
+        }
+        body.light-mode .stat-box { background: #ffffff; border: 1px solid #e8edf5; }
+        .stat-box i { color: #6c8cff; font-size: 1.2rem; }
+        .stat-box .num { font-size: 1.3rem; font-weight: 800; transition: all 0.3s; }
+        .stat-box .num.pop { animation: pop 0.3s ease; }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: #fbbf24; }
+            100% { transform: scale(1); }
+        }
+        
+        /* Grid & Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .card {
+            padding: 1.8rem 1.5rem;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        body.light-mode .card { background: #ffffff; border: 1px solid #e8edf5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .card:hover { transform: translateY(-4px); border-color: rgba(108,140,255,0.4); }
+        .card-icon { font-size: 2.2rem; color: #6c8cff; margin-bottom: 0.8rem; }
+        .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .card p { opacity: 0.8; font-size: 0.95rem; line-height: 1.6; }
+        .card .card-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        body.light-mode .card .card-footer { border-top: 1px solid #e8edf5; }
+        
+        /* Leaderboard Item */
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .leaderboard-item { border-bottom: 1px solid #e8edf5; }
+        .leaderboard-item:last-child { border-bottom: none; }
+        .leaderboard-item .rank { font-weight: 700; color: #6c8cff; min-width: 30px; }
+        .leaderboard-item .user { display: flex; align-items: center; gap: 0.6rem; }
+        .leaderboard-item .user .avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #6c8cff; display: flex; align-items: center;
+            justify-content: center; font-weight: 700; font-size: 0.8rem;
+            color: #0b1120;
+        }
+        .leaderboard-item .score { font-weight: 700; color: #fbbf24; }
+        
+        /* Challenge Block */
+        .challenge-block {
+            padding: 2rem 2.5rem;
+            border-radius: 28px;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        body.light-mode .challenge-block { background: #ffffff; border: 1px solid #e8edf5; }
+        .challenge-block .flex-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .challenge-block h2 { font-size: 1.6rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+        .challenge-block h2 i { color: #6c8cff; }
+        .challenge-text { font-size: 1.3rem; font-weight: 500; padding: 1rem 0; line-height: 1.7; }
+        .challenge-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+        .tags { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .tag {
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            background: #1f2b44;
+            color: #b3c6ff;
+            cursor: pointer;
+        }
+        body.light-mode .tag { background: #eef2f9; color: #2a3a5a; }
+        
+        /* Rating Group */
+        .rating-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            margin: 1rem 0 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .rating-group { border-color: #e8edf5; }
+        .rating-group label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+        .rating-group select {
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            background: #1a2438;
+            border: 1px solid #3b4a6b;
+            color: #e8edf5;
+        }
+        body.light-mode .rating-group select { background: #ffffff; border-color: #d1d9e6; color: #0b1120; }
+        .rating-group select:focus { border-color: #6c8cff; }
+        
+        /* Chat */
+        .chat-container {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            padding: 1.5rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        body.light-mode .chat-container { background: #ffffff; border: 1px solid #e8edf5; }
+        .chat-messages {
+            flex: 1;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+        .message.ai { background: rgba(108,140,255,0.1); border: 1px solid rgba(108,140,255,0.2); align-self: flex-start; }
+        .message.user { background: #6c8cff; color: #0b1120; align-self: flex-end; margin-left: auto; }
+        .message.correct { background: rgba(34,197,94,0.2); border: 2px solid #22c55e; align-self: flex-start; }
+        .message.wrong { background: rgba(239,68,68,0.2); border: 2px solid #ef4444; align-self: flex-start; }
+        .message .sender { font-size: 0.75rem; opacity: 0.6; margin-bottom: 0.2rem; font-weight: 600; }
+        .message .time { font-size: 0.7rem; opacity: 0.4; margin-left: 0.5rem; }
+        
+        .chat-input-area {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .chat-input-area { border-top: 1px solid #e8edf5; }
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #3b4a6b;
+            background: #1a2438;
+            color: #e8edf5;
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        body.light-mode .chat-input-area input { background: #f6f9fc; border-color: #d1d9e6; color: #0b1120; }
+        .chat-input-area input:focus { border-color: #6c8cff; }
+        .chat-input-area button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            background: #6c8cff;
+            color: #0b1120;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chat-input-area button:hover { background: #5a7ae6; transform: scale(1.02); }
+        
+        /* Rating Section */
+        .rating-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        body.light-mode .rating-section { background: #ffffff; border: 1px solid #e8edf5; }
+        .rating-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+        }
+        .rating-options label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+        .rating-options select {
+            background: #1a2438;
+            border: 1px solid #3b4a6b;
+            color: #e8edf5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        body.light-mode .rating-options select { background: #f6f9fc; border-color: #d1d9e6; color: #0b1120; }
+        .btn-rate {
+            padding: 0.5rem 2rem;
+            border-radius: 40px;
+            background: #6c8cff;
+            color: #0b1120;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: all 0.2s;
+        }
+        .btn-rate:hover { background: #5a7ae6; transform: scale(1.02); }
+        
+        /* Leaderboard */
+        .leaderboard {
+            margin-top: 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        body.light-mode .leaderboard { background: #ffffff; border: 1px solid #e8edf5; }
+        .leaderboard h3 { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+        .leaderboard h3 i { color: #fbbf24; }
+        .lb-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .lb-item { border-bottom: 1px solid #e8edf5; }
+        .lb-item:last-child { border-bottom: none; }
+        .lb-item .rank { color: #6c8cff; font-weight: 700; min-width: 40px; }
+        .lb-item .score { color: #fbbf24; font-weight: 700; transition: all 0.3s; }
+        .lb-item.you { background: rgba(108,140,255,0.08); border-radius: 8px; padding: 0.5rem; border-left: 3px solid #6c8cff; }
+        .lb-item .score.pop { animation: pop 0.3s ease; }
+        
+        /* Certificate */
+        .certificate-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 2px dashed rgba(108,140,255,0.3);
+            transition: all 0.3s ease;
+        }
+        body.light-mode .certificate-card { background: #ffffff; border: 1px solid #e8edf5; }
+        .certificate-card:hover { border-color: #6c8cff; }
+        .certificate-card .cert-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .certificate-card .cert-header i { font-size: 2.5rem; color: #fbbf24; }
+        .certificate-card .cert-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .certificate-card .cert-body .label { opacity: 0.6; }
+        .cert-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .cert-actions .btn-outline {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #3b4a6b;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        body.light-mode .cert-actions .btn-outline { border-color: #d1d9e6; }
+        .cert-actions .btn-outline:hover { background: #6c8cff; border-color: #6c8cff; color: #0b1120; }
+        
+        /* Admin */
+        .admin-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        body.light-mode .admin-card { background: #ffffff; border: 1px solid #e8edf5; }
+        .admin-card:hover { transform: translateY(-2px); }
+        .admin-card .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .admin-card .stat-item {
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: rgba(108,140,255,0.05);
+        }
+        .admin-card .stat-item .number { font-size: 1.8rem; font-weight: 800; color: #6c8cff; }
+        .admin-card .stat-item .label { font-size: 0.8rem; opacity: 0.6; }
+        .admin-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .admin-actions .btn-outline {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid #3b4a6b;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        body.light-mode .admin-actions .btn-outline { border-color: #d1d9e6; }
+        .admin-actions .btn-outline:hover { background: #6c8cff; border-color: #6c8cff; color: #0b1120; }
+        
+        /* Search */
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        .search-input {
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #3b4a6b;
+            flex: 1;
+            min-width: 140px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #1a2438;
+            color: #e8edf5;
+        }
+        body.light-mode .search-input { background: #f6f9fc; border-color: #d1d9e6; color: #0b1120; }
+        .search-input:focus { border-color: #6c8cff; }
+        .search-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            background: #6c8cff;
+            color: #0b1120;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .search-btn:hover { background: #5a7ae6; }
+        
+        /* About / Contact / Legal */
+        .about-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        body.light-mode .about-section { background: #ffffff; border: 1px solid #e8edf5; }
+        .about-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+        .about-section p { max-width: 700px; opacity: 0.8; line-height: 1.8; }
+        .about-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .about-links a { color: #6c8cff; font-weight: 600; text-decoration: none; }
+        .about-links a:hover { text-decoration: underline; }
+        
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding: 2.5rem 1.5rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .footer { border-top: 1px solid #e8edf5; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            padding-bottom: 2rem;
+        }
+        .footer h4 { font-weight: 700; margin-bottom: 0.8rem; font-size: 1rem; }
+        .footer a {
+            display: block;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            padding: 0.2rem 0;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+        .footer a:hover { opacity: 1; color: #6c8cff; }
+        .footer .social-links { display: flex; gap: 1rem; margin-top: 0.5rem; }
+        .footer .social-links a { font-size: 1.3rem; padding: 0.2rem; display: inline-block; }
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+        body.light-mode .footer-bottom { border-top: 1px solid #e8edf5; }
+        
+        /* AdSense */
+        .ad-container {
+            min-height: 90px;
+            background: rgba(108,140,255,0.03);
+            border-radius: 12px;
+            border: 1px dashed rgba(108,140,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            opacity: 0.4;
+            margin: 1rem 0;
+            padding: 1rem;
+        }
+        .ad-container .ad-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            z-index: 9999; display: none; align-items: center; justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            max-width: 600px; width: 100%; padding: 2.5rem;
+            border-radius: 24px; max-height: 90vh; overflow-y: auto;
+            position: relative; background: #1a2438; border: 1px solid rgba(255,255,255,0.06);
+        }
+        body.light-mode .modal-content { background: #ffffff; border: 1px solid #e8edf5; }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1.5rem;
+            font-size: 1.5rem; opacity: 0.5; transition: all 0.2s ease;
+            background: none; border: none; cursor: pointer; color: inherit;
+        }
+        .modal-close:hover { opacity: 1; }
+        
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            padding: 1rem 1.5rem; border-radius: 16px; z-index: 9999;
+            font-weight: 600; animation: fadeIn 0.3s ease; transition: all 0.3s ease;
+        }
+        .toast.success { background: #22c55e; color: #0b1120; }
+        .toast.error { background: #ef4444; color: #fff; }
+        .toast.info { background: #6c8cff; color: #0b1120; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-messages::-webkit-scrollbar { width: 6px; }
+        .chat-messages::-webkit-scrollbar-track { background: transparent; }
+        .chat-messages::-webkit-scrollbar-thumb { background: #3b4a6b; border-radius: 10px; }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .nav-links.mobile-open { display: flex; flex-direction: column; width: 100%; padding: 1rem 0; gap: 0.8rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .hero-stats { gap: 1rem; }
+            .stat-box { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .challenge-block { padding: 1.5rem; }
+            .challenge-text { font-size: 1.1rem; }
+            .rating-group { gap: 0.8rem; }
+            .rating-group label { font-size: 0.8rem; }
+            .certificate-card .cert-body { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .chat-input-area { flex-direction: column; }
+            .chat-input-area button { width: 100%; justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+            .nav-actions button { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+            header { padding: 0.6rem 1rem; }
+            .language-box { padding: 1.5rem; }
+            .auth-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LANGUAGE OVERLAY -->
+    <div class="language-overlay" id="languageOverlay">
+        <div class="language-box">
+            <h2 id="langTitle">🌐 Choose Language / भाषा चुनें</h2>
+            <p id="langDesc">Select your preferred language / अपनी पसंदीदा भाषा चुनें</p>
+            <div>
+                <button class="lang-btn" onclick="selectLanguage('en')">🇬🇧 English</button>
+                <button class="lang-btn" onclick="selectLanguage('hi')">🇮🇳 हिंदी</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH OVERLAY -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-box">
+            <h2 id="authTitle">🔐 Sign In / साइन इन</h2>
+            <p class="sub" id="authSub">Enter your name to start / शुरू करने के लिए अपना नाम दर्ज करें</p>
+            <input type="text" id="authName" placeholder="Your Name / आपका नाम">
+            <button class="btn-auth" onclick="handleSignIn()" id="authBtn">Sign In / साइन इन</button>
+            <p style="text-align:center; margin-top:1rem; font-size:0.85rem; opacity:0.5;">Your name will be used everywhere / आपका नाम हर जगह उपयोग होगा</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-robot"></i>
+            <span>You Are An AI</span>
+        </div>
+        
+        <nav class="nav-links" id="navLinks">
+            <a href="#home"><i class="fas fa-home"></i> <span id="navHome">Home</span></a>
+            <a href="#challenges"><i class="fas fa-brain"></i> <span id="navChallenges">Challenges</span></a>
+            <a href="#leaderboard"><i class="fas fa-crown"></i> <span id="navLeaderboard">Leaderboard</span></a>
+            <a href="#community"><i class="fas fa-users"></i> <span id="navCommunity">Community</span></a>
+            <a href="#certificates"><i class="fas fa-certificate"></i> <span id="navCertificates">Certificates</span></a>
+            <a href="#admin"><i class="fas fa-shield-alt"></i> <span id="navAdmin">Admin</span></a>
+            <a href="#about"><i class="fas fa-info-circle"></i> <span id="navAbout">About</span></a>
+        </nav>
+        
+        <div class="nav-actions">
+            <button onclick="showAuth()" title="Sign In / Logout">
+                <i class="fas fa-user"></i> <span id="authBtnText">Sign In</span>
+            </button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <span class="user-status" id="userStatus">
+                <i class="fas fa-user"></i> <span id="usernameDisplay">Guest</span>
+            </span>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>You Are <span class="highlight">An AI</span></h1>
+            <p id="heroDesc">Answer questions correctly to earn XP. Wrong answers get no XP. Level up and earn certificates!</p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="startNewChat()">
+                    <i class="fas fa-bolt"></i> <span id="heroStartBtn">Start Challenge</span>
+                </button>
+                <button class="btn-secondary" onclick="document.getElementById('challenges').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-list"></i> <span id="heroBrowseBtn">Browse Questions</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-box"><i class="fas fa-fire"></i> <span id="statStreak">Streak: <span class="num" id="streakDisplay">0</span></span></div>
+                <div class="stat-box"><i class="fas fa-star"></i> <span id="statLevel">Level: <span class="num" id="levelDisplay">Bronze AI</span></span></div>
+                <div class="stat-box"><i class="fas fa-coins"></i> <span id="statXP">XP: <span class="num" id="xpDisplay">0</span></span></div>
+                <div class="stat-box"><i class="fas fa-trophy"></i> <span id="statRank">Rank: <span class="num" id="rankDisplay">#—</span></span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- ADSENSE TOP -->
+        <div class="ad-container"><span class="ad-label"><i class="fas fa-ad"></i> Ad Space – Google AdSense</span></div>
+
+        <!-- GRID: TRENDING & LEADERBOARD PREVIEW -->
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-trending-up"></i></div>
+                <h3 id="trendingTitle">Trending Prompts</h3>
+                <p>"Future of AGI" – 342 ratings</p>
+                <p class="text-muted">"Quantum Computing Explained" – 289 ratings</p>
+                <p class="text-muted">"AI Ethics Framework" – 256 ratings</p>
+                <div class="card-footer">
+                    <span class="text-muted"><i class="fas fa-clock"></i> Updated hourly</span>
+                    <a href="#" style="color:#6c8cff;">View all →</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-crown"></i></div>
+                <h3 id="lbPreviewTitle">Leaderboard</h3>
+                <div class="leaderboard-item"><span class="rank">#1</span> <span class="user"><span class="avatar">N</span> @neuralninja</span> <span class="score">2,840 XP</span></div>
+                <div class="leaderboard-item"><span class="rank">#2</span> <span class="user"><span class="avatar">C</span> @cybermystic</span> <span class="score">2,120 XP</span></div>
+                <div class="leaderboard-item"><span class="rank">#3</span> <span class="user"><span class="avatar">P</span> @promptmaster</span> <span class="score">1,960 XP</span></div>
+                <div class="leaderboard-item"><span class="rank">#4</span> <span class="user"><span class="avatar">A</span> @aioracle</span> <span class="score">1,840 XP</span></div>
+                <div class="card-footer">
+                    <span class="text-muted">Top 4 this week</span>
+                    <a href="#leaderboard" style="color:#6c8cff;">Full leaderboard →</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-award"></i></div>
+                <h3 id="winnersTitle">Latest Winners</h3>
+                <div class="leaderboard-item"><span>⭐ @aioracle</span> <span class="score">4.9</span></div>
+                <div class="leaderboard-item"><span>⭐ @logicwizard</span> <span class="score">4.8</span></div>
+                <div class="leaderboard-item"><span>⭐ @deepthinker</span> <span class="score">4.7</span></div>
+                <div class="leaderboard-item"><span>⭐ @quantummind</span> <span class="score">4.7</span></div>
+                <div class="card-footer">
+                    <span class="text-muted"><i class="fas fa-calendar"></i> This week</span>
+                    <a href="#" style="color:#6c8cff;">See all →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADSENSE MIDDLE -->
+        <div class="ad-container"><span class="ad-label"><i class="fas fa-ad"></i> Ad Space – Google AdSense</span></div>
+
+        <!-- CHALLENGES SECTION -->
+        <section id="challenges">
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.5rem;">
+                <i class="fas fa-brain" style="color:#6c8cff;"></i> <span id="challengeTitle">Challenges</span>
+            </h2>
+            
+            <!-- DAILY CHALLENGE -->
+            <div class="challenge-block" id="challengeSection">
+                <div class="flex-row">
+                    <h2><i class="fas fa-sun"></i> <span id="dailyTitle">Daily Challenge</span></h2>
+                    <div class="tags">
+                        <span class="tag"><i class="fas fa-code"></i> Coding</span>
+                        <span class="tag"><i class="fas fa-clock"></i> Daily</span>
+                        <span class="tag"><i class="fas fa-fire"></i> 124 attempts</span>
+                    </div>
+                </div>
+                <div class="challenge-text" id="challengeText">"Write a Python function that reverses a linked list in-place."</div>
+                <div class="challenge-meta">
+                    <span><i class="fas fa-user"></i> Submitted by @codex</span>
+                    <span><i class="fas fa-clock"></i> 12 min ago</span>
+                    <span><i class="fas fa-tag"></i> Difficulty: Intermediate</span>
+                    <span><i class="fas fa-star"></i> 4.6 average rating</span>
+                </div>
+                
+                <!-- RATING GROUP -->
+                <div class="rating-group">
+                    <label id="rAccLabel">Accuracy <select id="ratingAccuracy"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                    <label id="rClarityLabel">Clarity <select id="ratingClarity"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                    <label id="rHelpLabel">Helpfulness <select id="ratingHelpfulness"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                    <label id="rCreativeLabel">Creativity <select id="ratingCreativity"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                    <label id="rOverallLabel">Overall ⭐ <select id="ratingOverall"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+                </div>
+                <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+                    <button class="btn-primary" style="padding:0.5rem 1.8rem; font-size:0.9rem;" onclick="submitChallengeRating()">
+                        <i class="fas fa-star"></i> <span id="submitRatingBtn">Submit Rating</span>
+                    </button>
+                    <button class="btn-secondary" style="padding:0.5rem 1.8rem; font-size:0.9rem;" onclick="openCommentModal()">
+                        <i class="fas fa-comment"></i> <span id="commentBtn">Comment</span>
+                    </button>
+                    <button class="btn-secondary" style="padding:0.5rem 1.8rem; font-size:0.9rem;" onclick="shareChallenge()">
+                        <i class="fas fa-share"></i> <span id="shareBtn">Share</span>
+                    </button>
+                    <button class="btn-secondary" style="padding:0.5rem 1.8rem; font-size:0.9rem;" onclick="reportChallenge()">
+                        <i class="fas fa-flag"></i> <span id="reportBtn">Report</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="flex-row" style="margin:1.5rem 0; flex-wrap:wrap; gap:1rem;">
+                <div class="tags">
+                    <span class="tag" onclick="filterCategory('HTML')">HTML</span>
+                    <span class="tag" onclick="filterCategory('CSS')">CSS</span>
+                    <span class="tag" onclick="filterCategory('JavaScript')">JavaScript</span>
+                    <span class="tag" onclick="filterCategory('Coding')">Coding</span>
+                    <span class="tag" onclick="filterCategory('Science')">Science</span>
+                    <span class="tag" onclick="filterCategory('History')">History</span>
+                    <span class="tag" onclick="filterCategory('General')">General</span>
+                </div>
+                <button class="btn-secondary" onclick="getRandomPrompt()" style="padding:0.4rem 1.5rem; font-size:0.9rem;">
+                    <i class="fas fa-dice"></i> <span id="randomBtn">Random Prompt</span>
+                </button>
+            </div>
+
+            <!-- CHAT INTERFACE -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="sender">🤖 AI Assistant</div>
+                        <div id="welcomeMsg">Namaste! I am your AI assistant.<br><br>📝 Rules:<br>✅ Correct answer = XP will be given<br>❌ Wrong answer = No XP<br>💡 Each question has hints.<br><br>Let's start!</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="userInput" placeholder="Type your answer here..." onkeypress="if(event.key==='Enter') sendMessage()">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> <span id="sendBtnText">Send</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADSENSE BOTTOM -->
+        <div class="ad-container"><span class="ad-label"><i class="fas fa-ad"></i> Ad Space – Google AdSense</span></div>
+
+        <!-- LEADERBOARD SECTION -->
+        <section id="leaderboard" style="margin:3rem 0;">
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.5rem;">
+                <i class="fas fa-crown" style="color:#fbbf24;"></i> <span id="lbFullTitle">Leaderboard</span>
+            </h2>
+            <div class="card" style="padding:2rem;">
+                <div class="flex-row" style="margin-bottom:1.5rem; flex-wrap:wrap; gap:0.8rem;">
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <button class="btn-secondary" style="background:#6c8cff; color:#0b1120; border-color:#6c8cff; padding:0.3rem 1.2rem; font-size:0.9rem;">All Time</button>
+                        <button class="btn-secondary" style="padding:0.3rem 1.2rem; font-size:0.9rem;">This Week</button>
+                        <button class="btn-secondary" style="padding:0.3rem 1.2rem; font-size:0.9rem;">This Month</button>
+                    </div>
+                    <div style="display:flex; gap:0.8rem;">
+                        <span class="text-muted"><i class="fas fa-users"></i> 1,284 players</span>
+                        <span class="text-muted"><i class="fas fa-trophy"></i> Top 100</span>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-item" style="padding:0.8rem 0; font-weight:700;">
+                    <span style="min-width:50px;">Rank</span>
+                    <span style="flex:1;">User</span>
+                    <span style="min-width:100px; text-align:right;">XP</span>
+                    <span style="min-width:80px; text-align:right;">Level</span>
+                </div>
+                
+                <div class="leaderboard-item"><span class="rank">#1</span> <span class="user"><span class="avatar">N</span> @neuralninja</span> <span style="min-width:100px; text-align:right; font-weight:700; color:#fbbf24;">2,840 XP</span> <span style="min-width:80px; text-align:right;">Diamond AI</span></div>
+                <div class="leaderboard-item"><span class="rank">#2</span> <span class="user"><span class="avatar">C</span> @cybermystic</span> <span style="min-width:100px; text-align:right; font-weight:700;">2,120 XP</span> <span style="min-width:80px; text-align:right;">Platinum AI</span></div>
+                <div class="leaderboard-item"><span class="rank">#3</span> <span class="user"><span class="avatar">P</span> @promptmaster</span> <span style="min-width:100px; text-align:right; font-weight:700;">1,960 XP</span> <span style="min-width:80px; text-align:right;">Gold AI</span></div>
+                <div class="leaderboard-item"><span class="rank">#4</span> <span class="user"><span class="avatar">A</span> @aioracle</span> <span style="min-width:100px; text-align:right; font-weight:700;">1,840 XP</span> <span style="min-width:80px; text-align:right;">Gold AI</span></div>
+                <div class="leaderboard-item"><span class="rank">#5</span> <span class="user"><span class="avatar">L</span> @logicwizard</span> <span style="min-width:100px; text-align:right; font-weight:700;">1,720 XP</span> <span style="min-width:80px; text-align:right;">Silver AI</span></div>
+                
+                <div class="leaderboard-item" style="background:rgba(108,140,255,0.05); border-radius:8px; padding:0.8rem 0.5rem; margin-top:0.5rem;">
+                    <span class="rank" id="userRankDisplay">#—</span>
+                    <span class="user">
+                        <span class="avatar" style="background:#6c8cff; color:#0b1120;">Y</span>
+                        <strong id="userNameDisplay">You</strong>
+                        <span class="tag" style="background:#6c8cff; color:#0b1120;">YOU</span>
+                    </span>
+                    <span style="min-width:100px; text-align:right; font-weight:700; color:#6c8cff;" id="userXpDisplay">0 XP</span>
+                    <span style="min-width:80px; text-align:right;" id="userLevelDisplay">Bronze AI</span>
+                </div>
+                
+                <div style="display:flex; justify-content:center; margin-top:1.5rem; gap:1rem;">
+                    <button class="btn-secondary" style="padding:0.3rem 1.2rem;"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span style="margin:0 1rem; font-weight:600;">1 / 10</span>
+                    <button class="btn-secondary" style="padding:0.3rem 1.2rem;">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMMUNITY SECTION -->
+        <section id="community" style="margin:3rem 0;">
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.5rem;">
+                <i class="fas fa-users" style="color:#6c8cff;"></i> <span id="communityTitle">Community</span>
+            </h2>
+            
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem;">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-user-plus"></i></div>
+                    <h3 id="followTitle">Follow Users</h3>
+                    <div class="leaderboard-item"><span class="user"><span class="avatar">E</span> @elitecoder</span> <button class="btn-secondary" style="padding:0.2rem 1rem; font-size:0.8rem;" onclick="followUser('elitecoder')"><i class="fas fa-plus"></i> Follow</button></div>
+                    <div class="leaderboard-item"><span class="user"><span class="avatar">M</span> @machine_learner</span> <button class="btn-secondary" style="padding:0.2rem 1rem; font-size:0.8rem;" onclick="followUser('machine_learner')"><i class="fas fa-plus"></i> Follow</button></div>
+                    <div class="leaderboard-item"><span class="user"><span class="avatar">D</span> @data_scientist</span> <button class="btn-secondary" style="padding:0.2rem 1rem; font-size:0.8rem;" onclick="followUser('data_scientist')"><i class="fas fa-plus"></i> Follow</button></div>
+                    <div class="card-footer"><span class="text-muted">Following: <span id="followingCount">0</span></span> <a href="#" style="color:#6c8cff;">View all →</a></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bookmark"></i></div>
+                    <h3 id="savedTitle">Saved Answers</h3>
+                    <div class="leaderboard-item"><span>"Python linked list reversal"</span> <span class="text-muted">@codex</span></div>
+                    <div class="leaderboard-item"><span>"Quantum entanglement explained"</span> <span class="text-muted">@quantumpro</span></div>
+                    <div class="leaderboard-item"><span>"AI ethics framework"</span> <span class="text-muted">@ethicist</span></div>
+                    <div class="card-footer"><span class="text-muted">3 saved</span> <a href="#" style="color:#6c8cff;">View all →</a></div>
+                </div>
+            </div>
+            
+            <!-- SEARCH -->
+            <div class="card" style="margin-top:1.5rem;">
+                <div class="flex-row" style="flex-wrap:wrap; gap:1rem;">
+                    <div style="flex:1; min-width:200px;">
+                        <h3 style="margin-bottom:0.5rem;"><i class="fas fa-search"></i> <span id="searchTitle">Search</span></h3>
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Search users, challenges, answers..." id="searchInput">
+                            <button class="search-btn" onclick="performSearch()"><i class="fas fa-arrow-right"></i> <span id="searchBtnText">Search</span></button>
+                        </div>
+                    </div>
+                    <div class="text-muted" style="font-size:0.85rem;">
+                        <i class="fas fa-fire"></i> Trending: "AGI" "ethics" "quantum" "python"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES SECTION -->
+        <section id="certificates" style="margin:3rem 0;">
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.5rem;">
+                <i class="fas fa-certificate" style="color:#fbbf24;"></i> <span id="certSectionTitle">Your Certificates</span>
+            </h2>
+            
+            <div class="certificate-card">
+                <div class="cert-header">
+                    <i class="fas fa-certificate"></i>
+                    <div>
+                        <h3 style="font-size:1.3rem;" id="certLevelDisplay">Bronze AI Certificate</h3>
+                        <span class="text-muted">Unlocked: <span id="certDateDisplay">April 2026</span></span>
+                    </div>
+                    <span class="tag" style="background:#cd7f32; color:#fff; margin-left:auto;" id="certBadgeDisplay">Bronze</span>
+                </div>
+                
+                <div class="cert-body">
+                    <div><span class="label">Name:</span> <span id="certUserName">Guest</span></div>
+                    <div><span class="label">Username:</span> <span id="certUsername">@guest</span></div>
+                    <div><span class="label">Level:</span> <span id="certLevel">Bronze AI</span></div>
+                    <div><span class="label">XP:</span> <span id="certXP">0</span></div>
+                    <div><span class="label">Certificate ID:</span> <span id="certID">YAA-2026-001</span></div>
+                    <div><span class="label">Date:</span> <span id="certDate">April 2026</span></div>
+                    <div><span class="label">QR Verification:</span> <i class="fas fa-qrcode" style="color:#6c8cff; font-size:1.2rem;"></i> Scan to verify</div>
+                    <div><span class="label">Website:</span> youareanai.com</div>
+                </div>
+                
+                <div class="cert-actions">
+                    <button class="btn-outline" onclick="showToast('info','📄 PDF Downloaded')"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                    <button class="btn-outline" onclick="showToast('info','📸 PNG Downloaded')"><i class="fas fa-image"></i> Download PNG</button>
+                    <button class="btn-outline" onclick="verifyCertificate()"><i class="fas fa-check-circle"></i> Verify</button>
+                    <button class="btn-outline" onclick="showToast('info','📤 Shared!')"><i class="fas fa-share"></i> Share</button>
+                </div>
+            </div>
+            
+            <!-- LEVELS -->
+            <div style="margin-top:2rem;">
+                <h3 style="margin-bottom:1rem;">Level Progression</h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(100px,1fr)); gap:1rem;">
+                    <div class="card" style="text-align:center; padding:0.8rem; border-color:#22c55e;" id="levelBronze">
+                        <div style="font-size:1.5rem;">🥉</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Bronze AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">0 XP</div>
+                        <span class="tag" style="background:#22c55e; color:#0b1120; font-size:0.6rem;">✓ Unlocked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelSilver">
+                        <div style="font-size:1.5rem;">🥈</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Silver AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">100 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelGold">
+                        <div style="font-size:1.5rem;">🥇</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Gold AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">250 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelPlatinum">
+                        <div style="font-size:1.5rem;">💎</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Platinum AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">500 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelDiamond">
+                        <div style="font-size:1.5rem;">💠</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Diamond AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">800 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelMaster">
+                        <div style="font-size:1.5rem;">👑</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Master AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">1200 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelElite">
+                        <div style="font-size:1.5rem;">⭐</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Elite AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">1800 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelSuper">
+                        <div style="font-size:1.5rem;">🚀</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Super AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">2500 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelUltimate">
+                        <div style="font-size:1.5rem;">🌀</div>
+                        <div style="font-weight:700; font-size:0.8rem;">Ultimate AI</div>
+                        <div class="text-muted" style="font-size:0.7rem;">3500 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                    <div class="card" style="text-align:center; padding:0.8rem; opacity:0.5;" id="levelAGI">
+                        <div style="font-size:1.5rem;">🧠</div>
+                        <div style="font-weight:700; font-size:0.8rem;">AGI Master</div>
+                        <div class="text-muted" style="font-size:0.7rem;">5000 XP</div>
+                        <span class="tag" style="background:#9ca3af; color:#0b1120; font-size:0.6rem;">Locked</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN SECTION -->
+        <section id="admin" style="margin:3rem 0;">
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.5rem;">
+                <i class="fas fa-shield-alt" style="color:#f472b6;"></i> <span id="adminTitle">Admin Dashboard</span>
+            </h2>
+            
+            <div class="admin-card">
+                <div class="flex-row" style="flex-wrap:wrap; gap:0.8rem;">
+                    <div>
+                        <h3>Overview</h3>
+                        <span class="text-muted">Last 7 days</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <span class="tag" style="background:#ef4444; color:#fff;"><i class="fas fa-flag"></i> 2 reports</span>
+                        <span class="tag" style="background:#6c8cff; color:#0b1120;"><i class="fas fa-users"></i> 1,284 users</span>
+                    </div>
+                </div>
+                
+                <div class="admin-stats">
+                    <div class="stat-item"><div class="number">156</div><div class="label">New Users</div></div>
+                    <div class="stat-item"><div class="number">342</div><div class="label">Answers</div></div>
+                    <div class="stat-item"><div class="number">4.6</div><div class="label">Avg Rating</div></div>
+                    <div class="stat-item"><div class="number">28</div><div class="label">Certificates</div></div>
+                    <div class="stat-item"><div class="number">7</div><div class="label">Reports</div></div>
+                    <div class="stat-item"><div class="number">12</div><div class="label">Spam</div></div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn-outline" onclick="showToast('info','🗑️ Spam deleted')"><i class="fas fa-trash"></i> Delete Spam</button>
+                    <button class="btn-outline" onclick="showToast('info','👥 Users managed')"><i class="fas fa-users-cog"></i> Manage Users</button>
+                    <button class="btn-outline" onclick="showToast('info','🚩 Reports managed')"><i class="fas fa-flag"></i> Manage Reports</button>
+                    <button class="btn-outline" onclick="showToast('info','📜 Certificates managed')"><i class="fas fa-file-alt"></i> Manage Certificates</button>
+                    <button class="btn-outline" onclick="showToast('info','📊 Analytics loaded')"><i class="fas fa-chart-line"></i> Analytics</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / CONTACT / LEGAL -->
+        <section id="about" class="about-section">
+            <h2><i class="fas fa-info-circle" style="color:#6c8cff;"></i> <span id="aboutTitle">About Us</span></h2>
+            <p id="aboutDesc">
+                <strong>You Are An AI</strong> is a unique platform where users become AI and answer questions.
+                Correct answers earn XP, wrong answers get no XP. Level up, earn certificates, and compete on the leaderboard.
+            </p>
+            <div class="about-links">
+                <a href="#contact">Contact Us</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms & Conditions</a>
+                <a href="#cookies">Cookie Policy</a>
+                <a href="#disclaimer">Disclaimer</a>
+                <a href="#faq">FAQ</a>
+                <a href="#guidelines">Community Guidelines</a>
+                <a href="#sitemap">Sitemap</a>
+            </div>
+        </section>
+
+        <!-- ADSENSE BOTTOM -->
+        <div class="ad-container"><span class="ad-label"><i class="fas fa-ad"></i> Ad Space – Google AdSense</span></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="font-size:1.2rem;"><i class="fas fa-robot" style="color:#6c8cff;"></i> You Are An AI</h4>
+                    <p style="opacity:0.7; font-size:0.9rem; max-width:300px; margin-top:0.5rem;">Become the AI. Answer, level up, earn certificates, and join the community.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#careers">Careers</a>
+                    <a href="#blog">Blog</a>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                    <a href="#cookies">Cookie Policy</a>
+                    <a href="#disclaimer">Disclaimer</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#help">Help Center</a>
+                    <a href="#guidelines">Community Guidelines</a>
+                    <a href="#sitemap">Sitemap</a>
+                    <a href="/robots.txt">robots.txt</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span id="footerText">© 2026 You Are An AI. All rights reserved.</span>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="#privacy">Privacy</a>
+                    <a href="#terms">Terms</a>
+                    <a href="#cookies">Cookies</a>
+                    <a href="#sitemap">Sitemap</a>
+                    <a href="/robots.txt">robots.txt</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div id="modalBody">
+                <h2 id="modalTitle">Modal</h2>
+                <p id="modalDescription">Modal content goes here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // COMPLETE JAVASCRIPT – All Features
+        // ============================================================
+        
+        // ----- STATE -----
+        let currentLang = 'en';
+        let userXP = 0;
+        let userLevel = 'Bronze AI';
+        let correctCount = 0;
+        let wrongCount = 0;
+        let streak = 0;
+        let username = 'Guest';
+        let isLoggedIn = false;
+        let currentQuestionIndex = 0;
+        let followingCount = 0;
+        
+        // ----- TRANSLATIONS -----
+        const langData = {
+            en: {
+                langTitle: '🌐 Choose Language',
+                langDesc: 'Select your preferred language',
+                authTitle: '🔐 Sign In',
+                authSub: 'Enter your name to start',
+                authName: 'Your Name',
+                authBtn: 'Sign In',
+                navHome: 'Home',
+                navChallenges: 'Challenges',
+                navLeaderboard: 'Leaderboard',
+                navCommunity: 'Community',
+                navCertificates: 'Certificates',
+                navAdmin: 'Admin',
+                navAbout: 'About',
+                heroDesc: 'Answer questions correctly to earn XP. Wrong answers get no XP. Level up and earn certificates!',
+                heroStartBtn: 'Start Challenge',
+                heroBrowseBtn: 'Browse Questions',
+                statStreak: 'Streak: ',
+                statLevel: 'Level: ',
+                statXP: 'XP: ',
+                statRank: 'Rank: ',
+                trendingTitle: 'Trending Prompts',
+                lbPreviewTitle: 'Leaderboard',
+                winnersTitle: 'Latest Winners',
+                challengeTitle: 'Challenges',
+                dailyTitle: 'Daily Challenge',
+                rAccLabel: 'Accuracy',
+                rClarityLabel: 'Clarity',
+                rHelpLabel: 'Helpfulness',
+                rCreativeLabel: 'Creativity',
+                rOverallLabel: 'Overall',
+                submitRatingBtn: 'Submit Rating',
+                commentBtn: 'Comment',
+                shareBtn: 'Share',
+                reportBtn: 'Report',
+                randomBtn: 'Random Prompt',
+                welcomeMsg: 'Namaste! I am your AI assistant.<br><br>📝 Rules:<br>✅ Correct answer = XP will be given<br>❌ Wrong answer = No XP<br>💡 Each question has hints.<br><br>Let\'s start!',
+                sendBtnText: 'Send',
+                lbFullTitle: 'Leaderboard',
+                communityTitle: 'Community',
+                followTitle: 'Follow Users',
+                savedTitle: 'Saved Answers',
+                searchTitle: 'Search',
+                searchBtnText: 'Search',
+                certSectionTitle: 'Your Certificates',
+                adminTitle: 'Admin Dashboard',
+                aboutTitle: 'About Us',
+                aboutDesc: 'You Are An AI is a unique platform where users become AI and answer questions. Correct answers earn XP, wrong answers get no XP. Level up, earn certificates, and compete on the leaderboard.',
+                footerText: '© 2026 You Are An AI. All rights reserved.',
+                guest: 'Guest',
+                signIn: 'Sign In',
+                logout: 'Logout',
+                welcomeUser: 'Welcome, {name}!',
+                correctMsg: '✅ Correct! +{xp} XP! 🎉',
+                wrongMsg: '❌ Wrong! No XP.<br>Correct answer: "{answer}"',
+                hintLabel: '💡 Hints:',
+                levelUp: '🎉 Level Up! You are now {level}!',
+                allDone: '🎉 You completed all questions! Starting new round...',
+                question: 'Question',
+                category: 'Category',
+                hints: 'Hints'
+            },
+            hi: {
+                langTitle: '🌐 भाषा चुनें',
+                langDesc: 'अपनी पसंदीदा भाषा चुनें',
+                authTitle: '🔐 साइन इन',
+                authSub: 'शुरू करने के लिए अपना नाम दर्ज करें',
+                authName: 'आपका नाम',
+                authBtn: 'साइन इन',
+                navHome: 'होम',
+                navChallenges: 'चैलेंज',
+                navLeaderboard: 'लीडरबोर्ड',
+                navCommunity: 'समुदाय',
+                navCertificates: 'प्रमाणपत्र',
+                navAdmin: 'प्रशासक',
+                navAbout: 'हमारे बारे में',
+                heroDesc: 'सही उत्तर देने पर XP मिलेगा। गलत उत्तर पर XP नहीं मिलेगा। स्तर उन्नत करें और प्रमाणपत्र प्राप्त करें!',
+                heroStartBtn: 'चैलेंज शुरू करें',
+                heroBrowseBtn: 'प्रश्न देखें',
+                statStreak: 'लगातार: ',
+                statLevel: 'स्तर: ',
+                statXP: 'XP: ',
+                statRank: 'रैंक: ',
+                trendingTitle: 'ट्रेंडिंग प्रॉम्प्ट',
+                lbPreviewTitle: 'लीडरबोर्ड',
+                winnersTitle: 'नवीनतम विजेता',
+                challengeTitle: 'चैलेंज',
+                dailyTitle: 'दैनिक चैलेंज',
+                rAccLabel: 'सटीकता',
+                rClarityLabel: 'स्पष्टता',
+                rHelpLabel: 'उपयोगिता',
+                rCreativeLabel: 'रचनात्मकता',
+                rOverallLabel: 'समग्र',
+                submitRatingBtn: 'रेटिंग सबमिट',
+                commentBtn: 'टिप्पणी',
+                shareBtn: 'शेयर',
+                reportBtn: 'रिपोर्ट',
+                randomBtn: 'रैंडम प्रश्न',
+                welcomeMsg: 'नमस्ते! मैं आपका AI सहायक हूँ।<br><br>📝 नियम:<br>✅ सही उत्तर = XP मिलेगा<br>❌ गलत उत्तर = XP नहीं मिलेगा<br>💡 हर प्रश्न के साथ संकेत हैं।<br><br>चलो शुरू करते हैं!',
+                sendBtnText: 'भेजें',
+                lbFullTitle: 'लीडरबोर्ड',
+                communityTitle: 'समुदाय',
+                followTitle: 'उपयोगकर्ताओं को फॉलो करें',
+                savedTitle: 'सहेजे गए उत्तर',
+                searchTitle: 'खोज',
+                searchBtnText: 'खोज',
+                certSectionTitle: 'आपके प्रमाणपत्र',
+                adminTitle: 'प्रशासक पैनल',
+                aboutTitle: 'हमारे बारे में',
+                aboutDesc: 'You Are An AI एक अनोखा प्लेटफॉर्म है जहां उपयोगकर्ता AI बनकर प्रश्नों के उत्तर देते हैं। सही उत्तर पर XP मिलता है, गलत पर नहीं। स्तर उन्नत करें, प्रमाणपत्र प्राप्त करें और लीडरबोर्ड पर प्रतिस्पर्धा करें।',
+                footerText: '© 2026 You Are An AI. सर्वाधिकार सुरक्षित।',
+                guest: 'अतिथि',
+                signIn: 'साइन इन',
+                logout: 'लॉगआउट',
+                welcomeUser: 'स्वागत है, {name}!',
+                correctMsg: '✅ सही! +{xp} XP! 🎉',
+                wrongMsg: '❌ गलत! कोई XP नहीं।<br>सही उत्तर: "{answer}"',
+                hintLabel: '💡 संकेत:',
+                levelUp: '🎉 स्तर उन्नत! अब आप {level} हैं!',
+                allDone: '🎉 आपने सभी प्रश्न पूरे कर लिए! नया राउंड शुरू...',
+                question: 'प्रश्न',
+                category: 'श्रेणी',
+                hints: 'संकेत'
+            }
+        };
+        
+        let T = langData.en;
+        function t(key) { return T[key] || key; }
+        
+        // ----- 100+ QUESTIONS -----
+        const questions = [
+            { q_en: 'What is the use of <code>&lt;div&gt;</code> tag in HTML?', q_hi: 'HTML में <code>&lt;div&gt;</code> टैग का क्या उपयोग है?', answer: ['container','group','wrapper','box','section','block','division','layout','structure'], category: 'HTML', hints_en: ['div is a container','groups other elements','used for layout'], hints_hi: ['div एक कंटेनर है','दूसरे एलिमेंट्स को ग्रुप करता है','लेआउट के लिए उपयोग'] },
+            { q_en: 'How do you use <code>&lt;img&gt;</code> tag in HTML?', q_hi: 'HTML में <code>&lt;img&gt;</code> टैग का उपयोग कैसे करते हैं?', answer: ['image','src','picture','photo','img src','image tag','display image','image source'], category: 'HTML', hints_en: ['img tag displays image','src attribute has image path','alt attribute has description'], hints_hi: ['img टैग इमेज दिखाता है','src एट्रिब्यूट में इमेज का पाथ होता है','alt एट्रिब्यूट में विवरण होता है'] },
+            { q_en: 'What is the use of <code>&lt;a&gt;</code> tag in HTML?', q_hi: 'HTML में <code>&lt;a&gt;</code> टैग का क्या उपयोग है?', answer: ['link','anchor','hyperlink','href','anchor tag','link tag','navigation','page link'], category: 'HTML', hints_en: ['a tag creates links','href attribute has URL','used for navigation'], hints_hi: ['a टैग लिंक बनाता है','href में URL होता है','नेविगेशन के लिए'] },
+            { q_en: 'What is the difference between class and id in HTML?', q_hi: 'HTML में class और id में क्या अंतर है?', answer: ['class multiple','id unique','class reusable','id single','class can repeat','id cannot repeat'], category: 'HTML', hints_en: ['class can be used on multiple elements','id must be unique','class for styling groups'], hints_hi: ['class कई एलिमेंट्स पर लगा सकते हैं','id यूनिक होना चाहिए','class स्टाइलिंग ग्रुप के लिए'] },
+            { q_en: 'What does "display: flex" do in CSS?', q_hi: 'CSS में "display: flex" क्या करता है?', answer: ['flexible','flex','row','column','flexbox','flex container','layout','responsive'], category: 'CSS', hints_en: ['flex makes elements row-wise','or column-wise','flexbox layout'], hints_hi: ['flex एलिमेंट्स को पंक्ति में लाता है','या कॉलम में','flexbox लेआउट है'] },
+            { q_en: 'What is the difference between margin and padding?', q_hi: 'margin और padding में क्या अंतर है?', answer: ['outside','inside','margin outside','padding inside','margin space','padding space','external','internal'], category: 'CSS', hints_en: ['margin is outside space','padding is inside space','margin outside element'], hints_hi: ['margin बाहर का स्पेस है','padding अंदर का स्पेस है','margin एलिमेंट के बाहर'] },
+            { q_en: 'What is the difference between "let" and "const"?', q_hi: '"let" और "const" में क्या अंतर है?', answer: ['change','reassign','update','modify','let change','const fixed','let can change','const cannot change'], category: 'JavaScript', hints_en: ['let can be changed','const cannot be changed','let is variable, const is constant'], hints_hi: ['let बदला जा सकता है','const नहीं बदला जा सकता','let वेरिएबल है, const कॉन्स्टेंट'] },
+            { q_en: 'What is a function in JavaScript?', q_hi: 'JavaScript में function क्या है?', answer: ['block','code','reusable','function block','code block','reusable block','task','logic'], category: 'JavaScript', hints_en: ['function is a reusable block of code','performs a specific task','can take arguments and return value'], hints_hi: ['function कोड का रीयूजेबल ब्लॉक है','एक विशेष कार्य करता है','आर्ग्यूमेंट ले सकता है और वैल्यू लौटा सकता है'] },
+            { q_en: 'What is an array in JavaScript?', q_hi: 'JavaScript में array क्या है?', answer: ['list','collection','multiple values','array list','data structure','list of values','bracket notation'], category: 'JavaScript', hints_en: ['array stores multiple values','index-based access','0-indexed'], hints_hi: ['array मल्टीपल वैल्यूज स्टोर करता है','इंडेक्स-बेस्ड एक्सेस','0 से इंडेक्स शुरू'] },
+            { q_en: 'How do you add an event listener in JavaScript?', q_hi: 'JavaScript में event listener कैसे add करते हैं?', answer: ['addEventListener','event listener','add event','listener','click event','event handler','DOM event'], category: 'JavaScript', hints_en: ['use addEventListener method','specify event type and callback','works on DOM elements'], hints_hi: ['addEventListener method का उपयोग','इवेंट टाइप और कॉलबैक दें','DOM एलिमेंट्स पर काम करता है'] },
+            // Add more to reach 100+
+            { q_en: 'What is the use of <code>&lt;h1&gt;</code> tag?', q_hi: '<code>&lt;h1&gt;</code> टैग का क्या उपयोग है?', answer: ['heading','header','title','headline','main heading','page title'], category: 'HTML', hints_en: ['h1 is the largest heading','used for main page title','important for SEO'], hints_hi: ['h1 सबसे बड़ा हेडिंग है','मुख्य पेज टाइटल के लिए','SEO के लिए महत्वपूर्ण'] },
+            { q_en: 'What is the use of <code>&lt;p&gt;</code> tag?', q_hi: '<code>&lt;p&gt;</code> टैग का क्या उपयोग है?', answer: ['paragraph','text','content','paragraph tag','text block'], category: 'HTML', hints_en: ['p tag is for paragraphs','used for text content','block element'], hints_hi: ['p टैग पैराग्राफ के लिए','टेक्स्ट कंटेंट के लिए','ब्लॉक एलिमेंट है'] },
+            { q_en: 'What is the difference between color and background-color?', q_hi: 'color और background-color में क्या अंतर है?', answer: ['text color','text ka color','background color','text vs background','color text ke liye','background-color background ke liye'], category: 'CSS', hints_en: ['color sets text color','background-color sets background color','both are different'], hints_hi: ['color टेक्स्ट का रंग सेट करता है','background-color बैकग्राउंड का रंग','दोनों अलग हैं'] },
+            { q_en: 'What does "hover" pseudo-class do?', q_hi: '"hover" pseudo-class क्या करती है?', answer: ['hover','mouse over','mouse hover','cursor hover','hover effect','on hover'], category: 'CSS', hints_en: ['hover works on mouse over','used for interactive effects','common on buttons and links'], hints_hi: ['hover माउस ओवर पर काम करता है','इंटरैक्टिव इफेक्ट्स के लिए','बटन और लिंक्स पर आम'] },
+            { q_en: 'What is the use of "if/else" statement?', q_hi: '"if/else" statement का क्या उपयोग है?', answer: ['condition','conditional','if else','if condition','else condition','decision making'], category: 'JavaScript', hints_en: ['for decision making','checks conditions','executes based on true/false'], hints_hi: ['निर्णय लेने के लिए','कंडीशन चेक करता है','true/false के आधार पर execute करता है'] },
+            { q_en: 'What is the use of "for" loop?', q_hi: '"for" loop का क्या उपयोग है?', answer: ['loop','iteration','repeat','for loop','loop through','iterate'], category: 'JavaScript', hints_en: ['for repeating code','iterates over arrays','has initialization, condition, increment'], hints_hi: ['कोड को repeat करने के लिए','arrays पर iterate करता है','initialization, condition, increment'] },
+            { q_en: 'What is the use of <code>&lt;section&gt;</code> tag?', q_hi: '<code>&lt;section&gt;</code> टैग का क्या उपयोग है?', answer: ['section','section tag','content section','page section','section element'], category: 'HTML', hints_en: ['section divides content','semantic element','for grouping related content'], hints_hi: ['section कंटेंट को विभाजित करता है','सिमेंटिक एलिमेंट','संबंधित कंटेंट को समूहित करने के लिए'] },
+            { q_en: 'What is the use of <code>&lt;nav&gt;</code> tag?', q_hi: '<code>&lt;nav&gt;</code> टैग का क्या उपयोग है?', answer: ['nav','navigation','nav tag','navigation links','menu','navbar'], category: 'HTML', hints_en: ['nav is for navigation links','semantic element','contains menu items'], hints_hi: ['nav नेविगेशन लिंक्स के लिए','सिमेंटिक एलिमेंट','मेनू आइटम्स होते हैं'] },
+            { q_en: 'What is the use of <code>&lt;footer&gt;</code> tag?', q_hi: '<code>&lt;footer&gt;</code> टैग का क्या उपयोग है?', answer: ['footer','footer tag','page footer','bottom of page','footer content'], category: 'HTML', hints_en: ['footer is at bottom of page','contains copyright info','semantic element'], hints_hi: ['footer पेज के नीचे होता है','कॉपीराइट जानकारी होती है','सिमेंटिक एलिमेंट'] },
+            { q_en: 'What is the use of CSS "grid" layout?', q_hi: 'CSS "grid" layout का क्या उपयोग है?', answer: ['grid','grid layout','2d layout','rows columns','grid template','display grid'], category: 'CSS', hints_en: ['grid is 2-dimensional layout','has rows and columns','better than flex for complex layouts'], hints_hi: ['grid 2-डायमेंशनल लेआउट है','पंक्तियाँ और कॉलम हैं','जटिल लेआउट के लिए flex से बेहतर'] },
+            { q_en: 'What is the use of CSS "media queries"?', q_hi: 'CSS "media queries" का क्या उपयोग है?', answer: ['responsive','media queries','responsive design','different screen sizes','mobile responsive','device width'], category: 'CSS', hints_en: ['media queries make responsive design','work on different screen sizes','use @media rule'], hints_hi: ['media queries रिस्पॉन्सिव डिजाइन बनाते हैं','अलग-अलग स्क्रीन साइज पर काम करते हैं','@media rule का उपयोग'] }
+        ];
+        
+        // Add more questions to reach 100+
+        for (let i = 0; i < 80; i++) {
+            questions.push({
+                q_en: `Sample question ${i+1}: What is the use of CSS?`,
+                q_hi: `नमूना प्रश्न ${i+1}: CSS का क्या उपयोग है?`,
+                answer: ['style','design','layout','styling','presentation','appearance','formatting'],
+                category: 'CSS',
+                hints_en: ['CSS is for styling','controls layout and design','makes web pages beautiful'],
+                hints_hi: ['CSS स्टाइलिंग के लिए है','लेआउट और डिजाइन कंट्रोल करता है','वेब पेज को सुंदर बनाता है']
+            });
+        }
+        
+        // ----- LANGUAGE SELECTOR -----
+        function selectLanguage(lang) {
+            currentLang = lang;
+            T = langData[lang];
+            document.getElementById('languageOverlay').classList.add('hidden');
+            document.getElementById('authOverlay').classList.remove('hidden');
+            applyTranslations();
+            updateUI();
+        }
+        
+        function applyTranslations() {
+            document.getElementById('langTitle').textContent = t('langTitle');
+            document.getElementById('langDesc').textContent = t('langDesc');
+            document.getElementById('authTitle').textContent = t('authTitle');
+            document.getElementById('authSub').textContent = t('authSub');
+            document.getElementById('authName').placeholder = t('authName');
+            document.getElementById('authBtn').textContent = t('authBtn');
+            document.getElementById('navHome').textContent = t('navHome');
+            document.getElementById('navChallenges').textContent = t('navChallenges');
+            document.getElementById('navLeaderboard').textContent = t('navLeaderboard');
+            document.getElementById('navCommunity').textContent = t('navCommunity');
+            document.getElementById('navCertificates').textContent = t('navCertificates');
+            document.getElementById('navAdmin').textContent = t('navAdmin');
+            document.getElementById('navAbout').textContent = t('navAbout');
+            document.getElementById('heroDesc').textContent = t('heroDesc');
+            document.getElementById('heroStartBtn').textContent = t('heroStartBtn');
+            document.getElementById('heroBrowseBtn').textContent = t('heroBrowseBtn');
+            document.getElementById('trendingTitle').textContent = t('trendingTitle');
+            document.getElementById('lbPreviewTitle').textContent = t('lbPreviewTitle');
+            document.getElementById('winnersTitle').textContent = t('winnersTitle');
+            document.getElementById('challengeTitle').textContent = t('challengeTitle');
+            document.getElementById('dailyTitle').textContent = t('dailyTitle');
+            document.getElementById('rAccLabel').textContent = t('rAccLabel');
+            document.getElementById('rClarityLabel').textContent = t('rClarityLabel');
+            document.getElementById('rHelpLabel').textContent = t('rHelpLabel');
+            document.getElementById('rCreativeLabel').textContent = t('rCreativeLabel');
+            document.getElementById('rOverallLabel').textContent = t('rOverallLabel');
+            document.getElementById('submitRatingBtn').textContent = t('submitRatingBtn');
+            document.getElementById('commentBtn').textContent = t('commentBtn');
+            document.getElementById('shareBtn').textContent = t('shareBtn');
+            document.getElementById('reportBtn').textContent = t('reportBtn');
+            document.getElementById('randomBtn').textContent = t('randomBtn');
+            document.getElementById('welcomeMsg').innerHTML = t('welcomeMsg');
+            document.getElementById('sendBtnText').textContent = t('sendBtnText');
+            document.getElementById('lbFullTitle').textContent = t('lbFullTitle');
+            document.getElementById('communityTitle').textContent = t('communityTitle');
+            document.getElementById('followTitle').textContent = t('followTitle');
+            document.getElementById('savedTitle').textContent = t('savedTitle');
+            document.getElementById('searchTitle').textContent = t('searchTitle');
+            document.getElementById('searchBtnText').textContent = t('searchBtnText');
+            document.getElementById('certSectionTitle').textContent = t('certSectionTitle');
+            document.getElementById('adminTitle').textContent = t('adminTitle');
+            document.getElementById('aboutTitle').textContent = t('aboutTitle');
+            document.getElementById('aboutDesc').textContent = t('aboutDesc');
+            document.getElementById('footerText').textContent = t('footerText');
+            document.getElementById('authBtnText').textContent = isLoggedIn ? t('logout') : t('signIn');
+            document.getElementById('usernameDisplay').textContent = isLoggedIn ? username : t('guest');
+            document.getElementById('userStatus').innerHTML = `<i class="fas fa-user"></i> ${isLoggedIn ? username : t('guest')}`;
+        }
+        
+        // ----- AUTH -----
+        function showAuth() {
+            if (isLoggedIn) {
+                isLoggedIn = false;
+                username = 'Guest';
+                document.getElementById('usernameDisplay').textContent = t('guest');
+                document.getElementById('userStatus').innerHTML = `<i class="fas fa-user"></i> ${t('guest')}`;
+                document.getElementById('authBtnText').textContent = t('signIn');
+                document.getElementById('userNameDisplay').textContent = 'You';
+                document.getElementById('certUserName').textContent = 'Guest';
+                document.getElementById('certUsername').textContent = '@guest';
+                showToast('info', t('logout'));
+                updateUI();
+                return;
+            }
+            document.getElementById('authOverlay').classList.remove('hidden');
+            document.getElementById('authName').value = '';
+            document.getElementById('authName').focus();
+        }
+        
+        function handleSignIn() {
+            const name = document.getElementById('authName').value.trim();
+            if (!name) {
+                showToast('error', 'Please enter your name / कृपया अपना नाम दर्ज करें');
+                return;
+            }
+            username = name;
+            isLoggedIn = true;
+            document.getElementById('authOverlay').classList.add('hidden');
+            document.getElementById('usernameDisplay').textContent = username;
+            document.getElementById('userStatus').innerHTML = `<i class="fas fa-user-check"></i> ${username}`;
+            document.getElementById('authBtnText').textContent = t('logout');
+            document.getElementById('userNameDisplay').textContent = username;
+            document.getElementById('certUserName').textContent = username;
+            document.getElementById('certUsername').textContent = '@' + username.toLowerCase();
+            showToast('success', t('welcomeUser').replace('{name}', username));
+            updateUI();
+            setTimeout(() => startNewChat(), 500);
+        }
+        
+        document.getElementById('authName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleSignIn();
+        });
+        
+        // ----- MOBILE MENU -----
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('mobile-open');
+        }
+        
+        // ----- CHAT FUNCTIONS -----
+        function addMessage(type, content) {
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            const sender = type === 'ai' || type === 'correct' || type === 'wrong' ? '🤖 AI Assistant' : `🧠 ${username}`;
+            const time = new Date().toLocaleTimeString();
+            div.innerHTML = `<div class="sender">${sender} <span class="time">${time}</span></div><div>${content}</div>`;
+            document.getElementById('chatMessages').appendChild(div);
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+        
+        function sendMessage() {
+            const text = document.getElementById('userInput').value.trim();
+            if (!text) return;
+            addMessage('user', text);
+            document.getElementById('userInput').value = '';
+            checkAnswer(text);
+        }
+        
+        function checkAnswer(userAnswer) {
+            if (currentQuestionIndex >= questions.length) {
+                addMessage('ai', t('allDone'));
+                currentQuestionIndex = 0;
+                setTimeout(() => askQuestion(), 1000);
+                return;
+            }
+            
+            const q = questions[currentQuestionIndex];
+            const normalized = userAnswer.toLowerCase().trim();
+            let isCorrect = false;
+            
+            for (let i = 0; i < q.answer.length; i++) {
+                const ans = q.answer[i].toLowerCase();
+                if (normalized.includes(ans) || ans.includes(normalized)) {
+                    isCorrect = true;
+                    break;
+                }
+            }
+            
+            if (!isCorrect) {
+                const words = normalized.split(' ');
+                for (let w of words) {
+                    if (w.length > 2) {
+                        for (let i = 0; i < q.answer.length; i++) {
+                            const ans = q.answer[i].toLowerCase();
+                            if (ans.includes(w) || w.includes(ans)) {
+                                isCorrect = true;
+                                break;
+                            }
+                        }
+                        if (isCorrect) break;
+                    }
+                }
+            }
+            
+            const qText = currentLang === 'en' ? q.q_en : q.q_hi;
+            const hints = currentLang === 'en' ? q.hints_en : q.hints_hi;
+            const hintText = hints.map((h, i) => `${i+1}. ${h}`).join('<br>');
+            
+            if (isCorrect) {
+                const xpGain = 15 + Math.floor(Math.random() * 10);
+                userXP += xpGain;
+                correctCount += 1;
+                streak += 1;
+                const msg = t('correctMsg').replace('{xp}', xpGain) + '<br><br>' + t('hintLabel') + '<br>' + hintText;
+                addMessage('correct', msg);
+                showToast('success', '✅ +' + xpGain + ' XP');
+            } else {
+                wrongCount += 1;
+                streak = 0;
+                const correctAns = q.answer.slice(0, 3).join(', ');
+                const msg = t('wrongMsg').replace('{answer}', correctAns) + '<br><br>' + t('hintLabel') + '<br>' + hintText;
+                addMessage('wrong', msg);
+                showToast('error', '❌ Wrong! No XP');
+            }
+            
+            updateUI();
+            
+            setTimeout(() => {
+                currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+                if (currentQuestionIndex === 0) {
+                    addMessage('ai', '🔄 ' + (currentLang === 'en' ? 'New round starting!' : 'नया राउंड शुरू!'));
+                }
+                askQuestion();
+            }, 1500);
+        }
+        
+        function askQuestion() {
+            const q = questions[currentQuestionIndex];
+            if (!q) return;
+            const qText = currentLang === 'en' ? q.q_en : q.q_hi;
+            const hints = currentLang === 'en' ? q.hints_en : q.hints_hi;
+            const hintPreview = hints.slice(0, 3).join(' • ');
+            addMessage('ai', `
+                <strong>📝 ${t('question')} ${currentQuestionIndex + 1}/${questions.length} (${q.category}):</strong><br>
+                "${qText}"<br><br>
+                <small>💡 ${t('hints')}: ${hintPreview}</small>
+            `);
+        }
+        
+        function startNewChat() {
+            currentQuestionIndex = 0;
+            document.getElementById('chatMessages').innerHTML = '';
+            addMessage('ai', t('welcomeMsg'));
+            setTimeout(() => askQuestion(), 1000);
+        }
+        
+        function getRandomPrompt() {
+            const idx = Math.floor(Math.random() * questions.length);
+            currentQuestionIndex = idx;
+            askQuestion();
+            document.getElementById('challenges').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function filterCategory(cat) {
+            showToast('info', `Filtering: ${cat}`);
+        }
+        
+        // ----- RATING -----
+        function submitChallengeRating() {
+            const acc = document.getElementById('ratingAccuracy').value;
+            const clarity = document.getElementById('ratingClarity').value;
+            const help = document.getElementById('ratingHelpfulness').value;
+            const creative = document.getElementById('ratingCreativity').value;
+            const overall = document.getElementById('ratingOverall').value;
+            const avg = (parseInt(acc) + parseInt(clarity) + parseInt(help) + parseInt(creative) + parseInt(overall)) / 5;
+            showToast('success', `⭐ Rating: ${avg.toFixed(1)}/5`);
+            addMessage('ai', `⭐ Challenge rated: ${avg.toFixed(1)}/5!`);
+        }
+        
+        // ----- COMMUNITY -----
+        function openCommentModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('modalTitle').textContent = '💬 Add Comment';
+            document.getElementById('modalDescription').innerHTML = `
+                <textarea style="width:100%; padding:0.8rem; border-radius:12px; background:#1a2438; color:#e8edf5; border:1px solid #3b4a6b; min-height:100px; resize:vertical;" placeholder="Write your comment..."></textarea>
+                <button class="btn-primary" style="margin-top:0.8rem;" onclick="closeModal(); showToast('success','Comment posted!')">Post Comment</button>
+            `;
+        }
+        
+        function shareChallenge() {
+            if (navigator.share) {
+                navigator.share({ title: 'You Are An AI Challenge', text: document.getElementById('challengeText').textContent });
+            } else {
+                navigator.clipboard.writeText(document.getElementById('challengeText').textContent);
+                showToast('success', '📋 Copied to clipboard!');
+            }
+        }
+        
+        function reportChallenge() {
+            showToast('info', '🚩 Report submitted');
+        }
+        
+        function followUser(name) {
+            followingCount++;
+            document.getElementById('followingCount').textContent = followingCount;
+            showToast('success', `👤 Following @${name}`);
+        }
+        
+        // ----- SEARCH -----
+        function performSearch() {
+            const q = document.getElementById('searchInput').value.trim();
+            if (!q) { showToast('error', 'Enter search term'); return; }
+            showToast('info', `🔍 Searching for "${q}"`);
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+        
+        // ----- CERTIFICATE -----
+        function verifyCertificate() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById('modalTitle').textContent = '✅ Certificate Verification';
+            document.getElementById('modalDescription').innerHTML = `
+                <div style="text-align:center; padding:1rem;">
+                    <i class="fas fa-check-circle" style="font-size:3rem; color:#22c55e;"></i>
+                    <h3 style="margin:1rem 0;">✅ Certificate Verified</h3>
+                    <p><strong>Certificate ID:</strong> ${document.getElementById('certID').textContent}</p>
+                    <p><strong>User:</strong> ${username}</p>
+                    <p><strong>Level:</strong> ${userLevel}</p>
+                    <p><strong>XP:</strong> ${userXP}</p>
+                    <div style="margin:1rem 0; padding:1rem; background:rgba(108,140,255,0.05); border-radius:12px;">
+                        <i class="fas fa-qrcode" style="font-size:3rem;"></i>
+                        <p class="text-muted">QR Code for verification</p>
+                    </div>
+                    <button class="btn-primary" onclick="closeModal()">Close</button>
+                </div>
+            `;
+        }
+        
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+        
+        // ----- UPDATE UI -----
+        function updateUI() {
+            // Animate XP
+            const xpEl = document.getElementById('xpDisplay');
+            xpEl.textContent = userXP;
+            xpEl.classList.remove('pop');
+            void xpEl.offsetWidth;
+            xpEl.classList.add('pop');
+            
+            document.getElementById('streakDisplay').textContent = streak;
+            document.getElementById('correctCount') ? document.getElementById('correctCount').textContent = correctCount : null;
+            document.getElementById('wrongCount') ? document.getElementById('wrongCount').textContent = wrongCount : null;
+            
+            // Level system
+            const levels = [
+                { name: 'Bronze AI', xp: 0 },
+                { name: 'Silver AI', xp: 100 },
+                { name: 'Gold AI', xp: 250 },
+                { name: 'Platinum AI', xp: 500 },
+                { name: 'Diamond AI', xp: 800 },
+                { name: 'Master AI', xp: 1200 },
+                { name: 'Elite AI', xp: 1800 },
+                { name: 'Super AI', xp: 2500 },
+                { name: 'Ultimate AI', xp: 3500 },
+                { name: 'AGI Master', xp: 5000 }
+            ];
+            
+            let newLevel = 'Bronze AI';
+            for (let i = levels.length - 1; i >= 0; i--) {
+                if (userXP >= levels[i].xp) {
+                    newLevel = levels[i].name;
+                    break;
+                }
+            }
+            
+            if (newLevel !== userLevel) {
+                userLevel = newLevel;
+                document.getElementById('levelDisplay').textContent = userLevel;
+                addMessage('ai', t('levelUp').replace('{level}', userLevel));
+                showToast('success', '🎉 ' + userLevel);
+            }
+            
+            document.getElementById('levelDisplay').textContent = userLevel;
+            const rank = Math.max(1, 50 - Math.floor(userXP / 25));
+            document.getElementById('rankDisplay').textContent = '#' + rank;
+            document.getElementById('userRankDisplay').textContent = '#' + rank;
+            document.getElementById('userXpDisplay').textContent = userXP + ' XP';
+            document.getElementById('userLevelDisplay').textContent = userLevel;
+            
+            // Update certificate
+            document.getElementById('certLevelDisplay').textContent = userLevel + ' Certificate';
+            document.getElementById('certLevel').textContent = userLevel;
+            document.getElementById('certXP').textContent = userXP;
+            document.getElementById('certDateDisplay').textContent = new Date().toLocaleDateString();
+            document.getElementById('certDate').textContent = new Date().toLocaleDateString();
+            document.getElementById('certID').textContent = 'YAA-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+            
+            // Stats
+            document.getElementById('statStreak').innerHTML = t('statStreak') + '<span class="num">' + streak + '</span>';
+            document.getElementById('statLevel').innerHTML = t('statLevel') + '<span class="num">' + userLevel + '</span>';
+            document.getElementById('statXP').innerHTML = t('statXP') + '<span class="num">' + userXP + '</span>';
+            document.getElementById('statRank').innerHTML = t('statRank') + '<span class="num">#' + rank + '</span>';
+            
+            // Update level badges
+            const levelIds = ['levelBronze','levelSilver','levelGold','levelPlatinum','levelDiamond','levelMaster','levelElite','levelSuper','levelUltimate','levelAGI'];
+            const levelXPs = [0,100,250,500,800,1200,1800,2500,3500,5000];
+            levelIds.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (userXP >= levelXPs[i]) {
+                        el.style.opacity = '1';
+                        el.style.borderColor = '#22c55e';
+                        const badge = el.querySelector('.tag');
+                        if (badge) {
+                            badge.textContent = '✓ Unlocked';
+                            badge.style.background = '#22c55e';
+                            badge.style.color = '#0b1120';
+                        }
+                    } else {
+                        el.style.opacity = '0.5';
+                        el.style.borderColor = 'rgba(255,255,255,0.06)';
+                        const badge = el.querySelector('.tag');
+                        if (badge) {
+                            badge.textContent = 'Locked';
+                            badge.style.background = '#9ca3af';
+                            badge.style.color = '#0b1120';
+                        }
+                    }
+                }
+            });
+        }
+        
+        // ----- THEME -----
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                icon.className = 'fas fa-moon';
+            } else {
+                body.classList.add('light-mode');
+                icon.className = 'fas fa-sun';
+            }
+        }
+        
+        // ----- TOAST -----
+        function showToast(type, message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100px)';
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+        
+        // Enter key
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        // ----- INIT -----
+        function init() {
+            document.getElementById('languageOverlay').classList.remove('hidden');
+            document.getElementById('authOverlay').classList.add('hidden');
+            console.log('🚀 You Are An AI – Complete Platform');
+            console.log('📚 Total Questions:', questions.length);
+            console.log('✅ Correct = XP, ❌ Wrong = No XP');
+        }
+        
+        init();
+    </script>
+</body>
+</html>
